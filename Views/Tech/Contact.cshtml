@@ -2,7 +2,31 @@
     ViewData["Title"] = "Contato";
 }
 
-<div class="container mt-4">
-    <h1>@ViewData["Title"]</h1>
-    <p>@ViewData["Message"]</p>
+<div class="container mt-5">
+    <div class="contact-card text-center mx-auto">
+        <span class="hero-badge">Fale conosco</span>
+        <h1 class="display-5 fw-bold">@ViewData["Title"]</h1>
+        <p class="lead mb-4">Estamos à disposição para dúvidas, sugestões e suporte sobre o sistema.</p>
+
+        <div class="row g-3 text-start mt-3">
+            <div class="col-md-4">
+                <div class="info-card">
+                    <h5>Email</h5>
+                    <p>contato@techchallenge.com</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="info-card">
+                    <h5>Atendimento</h5>
+                    <p>Segunda a sexta, das 08h às 18h</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="info-card">
+                    <h5>Mensagem</h5>
+                    <p>@ViewData["Message"]</p>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>

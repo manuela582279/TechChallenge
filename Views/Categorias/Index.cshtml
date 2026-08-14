@@ -1,66 +1,104 @@
 @model IEnumerable<TechChallenge.Categoria>
 
 @{
-    ViewData["Title"] = "Index";
+    ViewData["Title"] = "Categorias";
 }
 
-<h1>Index</h1>
+<div class="container mt-5">
+    <div class="hero-card text-center mb-4">
+        <span class="hero-badge">Gestão organizada</span>
+        <h1 class="display-5 fw-bold">Categorias</h1>
+        <p class="lead">Centralize, organize e acompanhe as categorias do sistema com uma visualização mais limpa e intuitiva.</p>
 
-<p>
-    <a asp-action="Create">Nova Categoria</a>
-</p>
-<table class="table">
-    <thead>
-        <tr>
-            <th>
-                @Html.DisplayNameFor(model => model.Nome)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Descricao)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Cor)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Ativa)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.DataCadastro)
-            </th>
-            <th></th>
-        </tr>
-    </thead>
-    <tbody>
-@foreach (var item in Model) {
-        <tr>
-            <td>
-                @Html.DisplayFor(modelItem => item.Nome)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Descricao)
-            </td>
-            <td>
-                <span style="color:@item.Cor">@item.Cor</span>
-            </td>
-            <td>
-                @if(item.Ativa)
-                {
-                    <span class="badge bg-success">Ativo</span>
-                }
-                else
-                {
-                    <span class="badge bg-secondary">Inativo</span>
-                }
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.DataCadastro)
-            </td>
-            <td>
-                <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
-                <a asp-action="Details" asp-route-id="@item.Id">Details</a> |
-                <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
-            </td>
-        </tr>
-}
-    </tbody>
-</table>
+        <div class="mt-4">
+            <a asp-action="Create" class="btn btn-primary btn-lg">Nova Categoria</a>
+        </div>
+
+        <div class="category-chips mt-4">
+            <span>Cadastro</span>
+            <span>Organização</span>
+            <span>Status</span>
+            <span>Data de criação</span>
+        </div>
+    </div>
+
+    <div class="row g-4 mb-4">
+        <div class="col-md-4">
+            <div class="info-card text-center">
+                <h5>Registro rápido</h5>
+                <p>Adicione novas categorias de forma simples e mantenha o sistema sempre atualizado.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="info-card text-center">
+                <h5>Visual claro</h5>
+                <p>Acompanhe nome, descrição, cor e status em uma tabela mais legível.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="info-card text-center">
+                <h5>Status visível</h5>
+                <p>Veja rapidamente quais categorias estão ativas ou inativas no sistema.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="table-responsive category-table-card">
+        <table class="table align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Nome)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Descricao)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Cor)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Ativa)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.DataCadastro)
+                    </th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+        @foreach (var item in Model) {
+                <tr>
+                    <td class="fw-semibold">
+                        @Html.DisplayFor(modelItem => item.Nome)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Descricao)
+                    </td>
+                    <td>
+                        <span class="category-color-dot" style="background-color:@item.Cor"></span>
+                        <span class="text-muted">@item.Cor</span>
+                    </td>
+                    <td>
+                        @if(item.Ativa)
+                        {
+                            <span class="badge bg-success">Ativo</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">Inativo</span>
+                        }
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.DataCadastro)
+                    </td>
+                    <td class="category-actions">
+                        <a asp-action="Edit" asp-route-id="@item.Id">Editar</a>
+                        <a asp-action="Details" asp-route-id="@item.Id">Detalhes</a>
+                        <a asp-action="Delete" asp-route-id="@item.Id">Excluir</a>
+                    </td>
+                </tr>
+        }
+            </tbody>
+        </table>
+    </div>
+</div>

@@ -3,17 +3,46 @@
     var teste = "Ola, bem vindo";
 }
 
-<div class="container text-center mt-5">
-    <h1 class="display-4 fw-bold">@teste</h1>
-    <p class="lead text-muted">Plataforma de Projetos e Inovação Estudantil</p>
+<div class="container mt-5">
+    <div class="hero-card text-center">
+        <span class="hero-badge">Bem-vindo ao TechChallenge</span>
+        <h1 class="display-4 fw-bold">@teste</h1>
+        <p class="lead">Plataforma de Projetos e Inovação Estudantil</p>
 
-    <hr class="my-4"/>
+        <hr class="my-4"/>
 
-    <p class="fs-5">O lugar onde suas ideias viram projetos reais</p>
+        <p class="fs-5">Conecte ideias, equipes e desafios em um só lugar.</p>
 
-    <ul class="list-unstyled mt-4 fs-5">
-        <li>✅ Crie equipes e projetos</li>
-        <li>✅ Participe de desafios</li>
-        <li>✅ Ganhe pontos e suba no ranking</li>
-    </ul>
+        <div class="mt-4 hero-actions">
+            <a class="btn btn-primary btn-lg me-2" asp-controller="Projetos" asp-action="Index">Ver projetos</a>
+            <a class="btn btn-outline-primary btn-lg" asp-controller="Home" asp-action="About">Saiba mais</a>
+        </div>
+
+        <ul class="list-unstyled mt-4 fs-5 hero-list">
+            <li>✅ Crie equipes e projetos</li>
+            <li>✅ Participe de desafios</li>
+            <li>✅ Ganhe pontos e suba no ranking</li>
+        </ul>
+    </div>
+
+    <div class="row mt-4 g-4">
+        <div class="col-md-4">
+            <div class="info-card">
+                <h5>Organize sua equipe</h5>
+                <p>Estruture grupos, acompanhe o trabalho e mantenha todos alinhados.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="info-card">
+                <h5>Transforme ideias</h5>
+                <p>Planeje, desenvolva e acompanhe projetos com mais clareza.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="info-card">
+                <h5>Motivação e progresso</h5>
+                <p>Veja o avanço das atividades e mantenha o engajamento do time.</p>
+            </div>
+        </div>
+    </div>
 </div>

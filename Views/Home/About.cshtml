@@ -2,12 +2,56 @@
     ViewData["Title"] = "Sobre nós";
 }
 
-<div class="container">
-    <h1>Sobre Nós</h1>
+<div class="container mt-5">
+    <div class="about-card">
+        <span class="hero-badge">Saiba mais</span>
+        <h1 class="display-5 fw-bold">Sobre o TechChallenge</h1>
+        <p class="lead">TechChallenge é uma plataforma para gestão de projetos estudantis, criada para organizar equipes, acompanhar atividades e facilitar a rotina acadêmica com mais clareza.</p>
 
-    <h2>Utilizando o componente ViewData</h2>
-    <p>Nome: @ViewData["Nome"] - Idade: @ViewData["Idade"]</p>
+        <p class="mb-0 mt-3">O sistema foi pensado para reunir em um único lugar tudo o que é importante para o acompanhamento dos trabalhos, deixando a navegação mais simples e visualmente agradável.</p>
 
-    <h2>Utilizando o componente ViewBag</h2>
-    <p>Cidade: @ViewBag.Cidade - UF: @ViewBag.UF</p>
+        <div class="about-chips mt-4">
+            <span>Projetos</span>
+            <span>Equipes</span>
+            <span>Alunos</span>
+            <span>Professores</span>
+        </div>
+
+        <div class="about-highlight mt-4">
+            <h2 class="h4 fw-bold">O que a plataforma oferece</h2>
+            <p class="mb-0">Aqui você encontra ferramentas para manter o projeto organizado, acompanhar o progresso das equipes e visualizar as informações principais em um único lugar.</p>
+        </div>
+
+        <div class="row g-4 mt-4 text-start">
+            <div class="col-md-4">
+                <div class="info-card">
+                    <h5>Objetivo</h5>
+                    <p>Centralizar atividades e equipes em um ambiente simples, claro e fácil de usar.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="info-card">
+                    <h5>O que você encontra</h5>
+                    <p>Cadastro de alunos, professores, equipes, categorias e projetos em um único sistema.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="info-card">
+                    <h5>Benefício</h5>
+                    <p>Mais organização, melhor acompanhamento e uma experiência mais agradável para navegar.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="about-highlight mt-4">
+            <h2 class="h4 fw-bold">Informações rápidas</h2>
+            <p class="mb-2">Nome: @ViewData["Nome"] - Idade: @ViewData["Idade"]</p>
+            <p class="mb-0">Cidade: @ViewBag.Cidade - UF: @ViewBag.UF</p>
+        </div>
+
+        <div class="about-highlight mt-4">
+            <h2 class="h4 fw-bold">Resumo do sistema</h2>
+            <p class="mb-0">A proposta do TechChallenge é apoiar a organização dos projetos estudantis de forma prática, elegante e objetiva, mantendo as informações acessíveis para todos os envolvidos.</p>
+        </div>
+    </div>
 </div>

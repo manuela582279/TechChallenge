@@ -21,10 +21,10 @@
                 <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
                     <ul class="navbar-nav flex-grow-1">
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Tech" asp-action="Index">Home</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="About">Sobre</a>
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Tech" asp-action="About">Sobre</a>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link text-dark" asp-area="" asp-controller="Tech" asp-action="Contact">Contato</a>
@@ -47,6 +47,18 @@
                         <li class="nav-item">
                             <a class="nav-link text-dark" asp-area="" asp-controller="Projetos" asp-action="Index">Projetos</a>
                         </li>
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            @if (User.IsInRole("Admin"))
+                            {
+                                <li class="nav-item">
+                                    <a asp-controller="Admin" asp-action="Roles">Perfil de Usuário</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a asp-controller="Admin" asp-action="Usuarios">Usuários</a>
+                                </li>
+                            }
+                        }
                     </ul>
                     
                     <!-- Incorpora o trecho de Login / Logout -->
@@ -79,7 +91,7 @@
     </div>
     
     <footer class="footer mt-5 text-muted text-center">
-        TechChallenge &copy; 2026 | Desenvolvido por Manuela
+        TechChallenge &copy; 2026 | Desenvolvido com 🖤 por Prof. Cristiano de Paula
     </footer>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>

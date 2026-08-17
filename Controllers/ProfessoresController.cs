@@ -19,7 +19,7 @@ namespace TechChallenge.Controllers
         {
             _context = context;
         }
-
+[AllowAnonymous]
         // GET: Professores
         public async Task<IActionResult> Index()
         {
